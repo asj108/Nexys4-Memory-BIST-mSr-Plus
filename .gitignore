@@ -1,0 +1,42 @@
+# ---- Xilinx Vivado project output ----
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.gen/
+*.srcs/
+*.xpr
+*.jou
+*.log
+*.str
+*.pb
+*.wdb
+*.dcp
+*.bit
+*.ltx
+vivado*.backup.*
+webtalk*
+usage_statistics_webtalk.*
+xsim.dir/
+
+# ---- Simulation output (Icarus Verilog / GTKWave) ----
+*.vcd
+*.fst
+*.vvp
+sim.out
+a.out
+
+# ---- OS / editor clutter ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+*.swp
+
+# ---- Python ----
+__pycache__/
+
+# ---- Bitstreams are published as GitHub Release assets, not committed ----
+*.bin
