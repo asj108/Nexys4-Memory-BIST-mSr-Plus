@@ -1,0 +1,39 @@
+name: Simulation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  simulate:
+    name: Icarus Verilog testbench
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq iverilog
+
+      - name: Compile
+        run: iverilog -g2012 -o sim.vvp rtl/rtl_bist_ip_core.v rtl/sram_fault_injectable.v tb/march_bist_tb.v
+
+      - name: Run testbench
+        run: timeout 300 vvp -n sim.vvp | tee sim.log
+
+      - name: Check measured results
+        run: python3 scripts/check_sim.py sim.log
+
+      - name: Upload log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: simulation-log
+          path: sim.log
+          if-no-files-found: ignore
